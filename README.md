@@ -31,15 +31,15 @@
 
 | 主页（护眼TV） | 关闭右上角当前时间 |
 | --- | --- |
-| ![主页](docs/screenshots/main.png) | ![关闭当前时间](docs/screenshots/clock-off.png) |
+| ![主页](docs/screenshots/main.jpg) | ![关闭当前时间](docs/screenshots/clock-off.jpg) |
 
 | 规则设置 | 小电视播放页（右上角白色当前时间） |
 | --- | --- |
-| ![规则设置](docs/screenshots/settings.png) | ![小电视](docs/screenshots/tv-player.png) |
+| ![规则设置](docs/screenshots/settings.jpg) | ![小电视](docs/screenshots/tv-player.jpg) |
 
 | 午休锁定页「快去睡午觉」 | 桌面（Aerial）自动隐藏时钟 |
 | --- | --- |
-| ![锁定页](docs/screenshots/lock.png) | ![桌面](docs/screenshots/desktop.png) |
+| ![锁定页](docs/screenshots/lock.jpg) | ![桌面](docs/screenshots/desktop.jpg) |
 
 ## 📥 安装
 
