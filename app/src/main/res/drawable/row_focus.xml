@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 滑杆所在整行的高亮底：遥控器停在哪一行，整行翻白 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFFFF" />
+    <corners android:radius="12dp" />
+    <stroke android:width="3dp" android:color="#FF22C55E" />
+</shape>

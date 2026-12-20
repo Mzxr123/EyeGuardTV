@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">护眼TV</string>
+    <string name="acc_desc">用于在22:30后自动打开关机菜单并确认关机，实现定时关机与夜间开机自动关机。开启后不影响其他功能。</string>
+</resources>

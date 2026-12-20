@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 正式签名：把 keystore.properties（参见 keystore.properties.example）放在工程根目录即可；
+// 没有该文件时 release 包自动退回 debug 签名，方便任何人直接构建体验。
+def keystorePropsFile = rootProject.file("keystore.properties")
+def hasKeystore = keystorePropsFile.exists()
+def keystoreProps = new Properties()
+if (hasKeystore) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'com.family.pguard'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.family.pguard"
+        minSdk 21
+        targetSdk 25
+        versionCode 54
+        versionName "6.4"
+    }
+
+    signingConfigs {
+        release {
+            if (hasKeystore) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

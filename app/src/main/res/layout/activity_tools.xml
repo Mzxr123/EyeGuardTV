@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="48dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="48dp"
+        android:paddingBottom="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="工具与日志"
+            android:textColor="#FFF4FAFD"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="平时用不到，出问题时才进来排查"
+            android:textColor="#FF7E929F"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/t_log"
+            style="@style/TileAccent"
+            android:layout_marginTop="24dp"
+            android:text="查看运行日志" />
+
+        <TextView
+            android:id="@+id/t_debug"
+            style="@style/Tile"
+            android:text="查找工厂调试入口（开 ADB 用）" />
+
+        <TextView
+            android:id="@+id/t_power"
+            style="@style/Tile"
+            android:text="查找关机入口（进阶调试）" />
+
+        <TextView
+            android:id="@+id/t_back"
+            style="@style/Tile"
+            android:layout_marginTop="24dp"
+            android:text="返回首页" />
+    </LinearLayout>
+</ScrollView>

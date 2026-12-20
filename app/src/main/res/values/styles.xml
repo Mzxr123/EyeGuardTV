@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0B1116</item>
+        <item name="android:colorAccent">#FF22C55E</item>
+    </style>
+
+    <style name="FullScreenTheme" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#FF05070A</item>
+        <item name="android:colorAccent">#FF22C55E</item>
+    </style>
+
+    <!-- 磁贴样式：普通项。聚焦时整块翻白 + 粗绿边，文字自动转深色 -->
+    <style name="Tile">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:background">@drawable/tile_bg</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">26dp</item>
+        <item name="android:paddingEnd">26dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">18dp</item>
+        <item name="android:textColor">@color/tile_text</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- 磁贴样式：主操作项 -->
+    <style name="TileAccent" parent="Tile">
+        <item name="android:background">@drawable/tile_bg_accent</item>
+        <item name="android:textColor">@color/tile_text_accent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 全屏页上的实体按钮 -->
+    <style name="SolidBtn">
+        <item name="android:background">@drawable/btn_solid</item>
+        <item name="android:textColor">@color/btn_text</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">36dp</item>
+        <item name="android:paddingEnd">36dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 全屏页上的次要按钮 -->
+    <style name="GhostBtn">
+        <item name="android:background">@drawable/btn_ghost</item>
+        <item name="android:textColor">@color/btn_ghost_text</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+</resources>

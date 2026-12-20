@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 滑杆圆点：聚焦时明显变大并翻白加绿环，投影上一眼能定位 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <size android:width="30dp" android:height="30dp" />
+            <solid android:color="#FFFFFFFF" />
+            <stroke android:width="5dp" android:color="#FF22C55E" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <size android:width="26dp" android:height="26dp" />
+            <solid android:color="#FFBBF7D0" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <size android:width="18dp" android:height="18dp" />
+            <solid android:color="#FF7C919E" />
+        </shape>
+    </item>
+</selector>
