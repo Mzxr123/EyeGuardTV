@@ -57,6 +57,7 @@ public class OverlayService extends Service {
     // 识别不到前台时宁可隐藏，也不在桌面上露出时钟（开机/被强停后刚拉起时常有一小段识别不到前台）
     private boolean lastHideClock = true;
     private String lastLoggedFg = "";
+    private String lastGoodFg = null;
     private long lastReviveTry = 0;
     private final Handler h = new Handler(Looper.getMainLooper());
 
@@ -283,9 +284,10 @@ public class OverlayService extends Service {
                     CharSequence p = root.getPackageName();
                     if (p != null && p.length() > 0) {
                         String rootPkg = p.toString();
-                        // 音量条/状态栏这类 systemui 小浮层：不算切换应用，继续用下层应用判断
+                        // 音量条/状态栏/系统 Toast（systemui、android）这类瞬时浮层：不算切换应用，继续用下层应用判断
                         boolean transientSysUi = rootPkg.equals("com.android.systemui")
-                                || rootPkg.startsWith("com.android.systemui.");
+                                || rootPkg.startsWith("com.android.systemui.")
+                                || rootPkg.equals("android");
                         if (!transientSysUi) return rootPkg;
                     }
                 }
@@ -299,7 +301,8 @@ public class OverlayService extends Service {
                         CharSequence p2 = r.getPackageName();
                         if (p2 != null && p2.length() > 0) {
                             String wp = p2.toString();
-                            if (!wp.equals("com.android.systemui") && !wp.startsWith("com.android.systemui.")) return wp;
+                            if (!wp.equals("com.android.systemui") && !wp.startsWith("com.android.systemui.")
+                                    && !wp.equals("android")) return wp;
                         }
                     }
                 }
@@ -310,8 +313,9 @@ public class OverlayService extends Service {
             UsageStatsManager usm = (UsageStatsManager) getSystemService(Context.USAGE_STATS_SERVICE);
             if (usm != null) {
                 long now = System.currentTimeMillis();
-                // 回看 2 分钟：刚开机/刚被强停重启时，最近一次前台切换可能已过去几十秒，15 秒窗口会查不到
-                UsageEvents ev = usm.queryEvents(now - 2 * 60 * 1000L, now);
+                // 回看 12 小时取最后一次「切到前台」事件：全屏看视频时不会有新的切换事件，
+                // 窗口太短（之前 2 分钟）会在播放几分钟后查不到、导致时钟被当成「识别不到」而隐藏
+                UsageEvents ev = usm.queryEvents(now - 12 * 60 * 60 * 1000L, now);
                 if (ev != null) {
                     UsageEvents.Event e = new UsageEvents.Event();
                     String last = null;
@@ -331,8 +335,10 @@ public class OverlayService extends Service {
         } catch (Throwable ignored) {
         }
         String tp = GuardAccessibilityService.topPkg;
-        if (tp != null && !tp.isEmpty()) return tp;
-        return null;
+        if (tp != null && !tp.isEmpty()
+                && !tp.equals("android") && !tp.startsWith("com.android.systemui")) return tp;
+        // 最后兜底：上一秒成功识别到的前台（播放视频等长时间无窗口事件的场景，避免时钟闪没）
+        return lastGoodFg;
     }
 
     private void update() {
@@ -357,6 +363,7 @@ public class OverlayService extends Service {
         if (!hideForLock) {
             String fg = detectForegroundPkg();
             if (fg != null) {
+                lastGoodFg = fg;
                 boolean desktop = isDesktopPkg(fg);
                 boolean sys = !desktop && isSystemPkg(fg);
                 lastHideClock = desktop || sys;

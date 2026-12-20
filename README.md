@@ -3,7 +3,7 @@
 > **主打电视 / 投影端的护眼守护软件**：定时休息、晚间宵禁、午休禁用、悬浮时钟与倒计时、开机自启，让家里的大屏「到点就休息」。
 
 [![Android](https://img.shields.io/badge/Android-5.0%2B-3DDC84?logo=android&logoColor=white)](#)
-[![Version](https://img.shields.io/badge/version-v6.4-blue)](../../releases/latest)
+[![Version](https://img.shields.io/badge/version-v6.5-blue)](../../releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 护眼TV 是一款面向 **Android 电视 / 投影仪 / 电视盒子** 的护眼工具。电视和投影比手机更容易让人一刷就是一下午，护眼TV 用遥控器就能操作，帮你把「看多久、几点必须停」管起来。
@@ -31,22 +31,22 @@
 
 | 主页（护眼TV） | 关闭右上角当前时间 |
 | --- | --- |
-| ![主页](docs/screenshots/main.jpg) | ![关闭当前时间](docs/screenshots/clock-off.jpg) |
+| ![主页](docs/screenshots/main.png) | ![关闭当前时间](docs/screenshots/clock-off.png) |
 
 | 规则设置 | 小电视播放页（右上角白色当前时间） |
 | --- | --- |
-| ![规则设置](docs/screenshots/settings.jpg) | ![小电视](docs/screenshots/tv-player.jpg) |
+| ![规则设置](docs/screenshots/settings.png) | ![小电视](docs/screenshots/tv-player.png) |
 
 | 午休锁定页「快去睡午觉」 | 桌面（Aerial）自动隐藏时钟 |
 | --- | --- |
-| ![锁定页](docs/screenshots/lock.jpg) | ![桌面](docs/screenshots/desktop.jpg) |
+| ![锁定页](docs/screenshots/lock.png) | ![桌面](docs/screenshots/desktop.png) |
 
 ## 📥 安装
 
 1. 到 [Releases](../../releases/latest) 下载最新 `EyeGuardTV_vX.X.apk`；
 2. 用 U 盘拷到电视 / 投影仪安装（需在系统设置里允许「未知来源应用」），或电脑用 ADB：
    ```bash
-   adb install -r EyeGuardTV_v6.4.apk
+   adb install -r EyeGuardTV_v6.5.apk
    ```
 3. 打开「护眼TV」，按提示完成首次授权（见下）。
 

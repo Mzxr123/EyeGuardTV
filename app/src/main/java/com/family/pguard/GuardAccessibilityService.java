@@ -43,7 +43,11 @@ public class GuardAccessibilityService extends AccessibilityService {
             CharSequence cs = event.getPackageName();
             String pkg = cs == null ? null : cs.toString();
             if (pkg != null) {
-                topPkg = pkg;
+                // 音量条、Toast、系统弹窗等瞬时窗口（com.android.systemui / android）不是真正的"当前应用"，
+                // 不覆盖 topPkg，否则全屏播放视频时来一条提示就会把当前应用误判成系统界面、时钟被误隐藏
+                boolean transientPkg = pkg.equals("android") || pkg.startsWith("com.android.systemui")
+                        || pkg.equals("com.android");
+                if (!transientPkg) topPkg = pkg;
                 if (LockSession.active()
                         && !pkg.equals(getPackageName())
                         && !pkg.startsWith("android")
