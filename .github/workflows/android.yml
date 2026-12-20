@@ -18,13 +18,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install platform & build-tools
         run: |
+          # GitHub 的 ubuntu runner 已预装 Android SDK（ANDROID_HOME 可用），直接补装所需组件
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-33" "build-tools;30.0.3" > /dev/null
+          sdkmanager "platforms;android-33" "build-tools;30.0.3"
 
       - name: Set up Gradle 7.6.4
         uses: gradle/actions/setup-gradle@v3
